@@ -1847,7 +1847,8 @@ function kubaShowPage(dir){
     if (!container) return;
     KUBA_IMGS.forEach(function(im, i) {
       var t = document.createElement('img');
-      t.src = im.src;
+      t.onerror = function() { t.onerror = null; t.src = im.src; };
+      t.src = /^(data:|https?:)/.test(im.src) ? im.src : 'thumbs/' + im.src;
       t.className = 'photo-thumb' + (i === 0 ? ' active' : '');
       t.onclick = (function(idx) { return function() { kubaGI = idx; setTimeout(function(){ kubaRenderGallery(); }, 100); }; })(i);
       container.appendChild(t);
@@ -2609,7 +2610,7 @@ function kubaShowPage(dir){
   });
 })();
 </script>
-<script src="fix.js?v=1"></script>
+<script src="fix.js?v=2"></script>
   <script src="egipat-book.js?v=1"></script>
 
 <script id="stevasovanje-js-fix">

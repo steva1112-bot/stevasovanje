@@ -1,3 +1,6 @@
+/* Na telefonu se vidi jedna strana knjige, na racunaru dve: korak listanja prati to */
+window.bookStep=function(){return window.matchMedia('(max-width:767px)').matches?1:2;};
+
 /* Amsterdam fix v9 - MutationObserver za counter */
 (function(){
   var s=document.createElement('style');
@@ -52,14 +55,14 @@
                   var sl=Array.from(slides);
                   var ai=sl.findIndex(function(s){return s.classList.contains('active');});
                   if(ai<0)ai=0;
-                  var ni=ai+dir*2;
+                  var step=window.bookStep();var ni=ai+dir*step;
                   if(ni<0)ni=0;
                   if(ni>=sl.length)return;
                   sl.forEach(function(s){s.classList.remove('active','right-visible');});
                   sl[ni].classList.add('active');
                   if(ni+1<sl.length)sl[ni+1].classList.add('right-visible');
-                  var sp=Math.floor(ni/2)+1;
-                  var tot=Math.ceil(sl.length/2);
+                  var sp=Math.floor(ni/step)+1;
+                  var tot=Math.ceil(sl.length/step);
                   var co=document.getElementById('kuba-counter-outer');if(co)co.textContent=sp+' / '+tot;
                   var ci=document.getElementById('kuba-counter');if(ci)ci.textContent=sp+' / '+tot;
                   if(window.kubaBookPage!==undefined)window.kubaBookPage=ni;
@@ -125,7 +128,7 @@ new MutationObserver(function(){var ep=document.getElementById('page-egipat');if
     var tot=sl.length; if(!tot)return;
     var cur=sl.findIndex(function(s){return s.classList.contains('active');});
     if(cur<0)cur=0;
-    var nx=cur+dir*2;
+    var nx=cur+dir*window.bookStep();
     if(nx<0)nx=0;
     if(nx>=tot)return;
     sl.forEach(function(s,i){
